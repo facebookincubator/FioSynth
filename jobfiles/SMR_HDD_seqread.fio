@@ -1,0 +1,27 @@
+# Copyright (c) Meta Platforms, Inc. and affiliates.
+# HDD_seqread.fio for host-managed SMR drives (zonemode=zbd): writes go to zone write
+# pointers and reads cover only written data. No device-wide max_open_zones:
+# zones left open by the previous job would make fio refuse to start. Needs
+# fio --alloc-size for every zone of every drive: fiosynth -e " --alloc-size=N"
+# (the leading space keeps argparse from taking it as an option).
+[global]
+rw=read
+blocksize=${BLKSIZE}
+blockalign=${BLKSIZE}
+size=${SIZE}
+ioengine=io_uring
+zonemode=zbd
+iodepth=${DEPTH}
+direct=1
+loops=10000
+invalidate=1
+time_based
+ramp_time=${RAMPTIME}
+norandommap
+randrepeat=0
+runtime=${TIME}
+group_reporting=1
+numjobs=${JOBS}
+percentile_list=1:5:10:20:25:30:40:50:60:70:75:80:90:95:99:99.9:99.95:99.99:99.999:99.9999
+[job0]
+filename=${DEV}
