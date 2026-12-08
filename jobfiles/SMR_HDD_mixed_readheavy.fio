@@ -1,5 +1,7 @@
 # Copyright (c) Meta Platforms, Inc. and affiliates.
-# coldstorage.fio for host-managed SMR drives (zonemode=zbd): writes go to zone write
+# Read-heavy mixed workload (94% read, mostly large mostly-sequential reads, light
+# writes; QD 26), from coldstorage.fio.
+# For host-managed SMR drives (zonemode=zbd): writes go to zone write
 # pointers and reads cover only written data. No device-wide max_open_zones:
 # zones left open by the previous job would make fio refuse to start. Needs
 # fio --alloc-size for every zone of every drive: fiosynth -e " --alloc-size=N"

@@ -2,7 +2,7 @@
  "def":[
          {
           "template":"SMR_HDD_randread.fio",
-          "alias":"RandomRead_QD16",
+          "alias":"RandomRead_QD32",
           "values" : {
               "TIME" : "270",
               "RAMPTIME" : "30",
@@ -45,16 +45,16 @@
           }
          },
          {
-          "template":"SMR_coldstorage.fio",
-          "alias":"Warmstorage_coldstorage",
+          "template":"SMR_HDD_mixed_readheavy.fio",
+          "alias":"Mixed_ReadHeavy_QD26",
           "values" : {
               "TIME" : "570",
               "RAMPTIME": "30"
           }
          },
          {
-          "template":"SMR_ws_hxfs_hdd.fio",
-          "alias":"Warmstorage_HXFS_unthrottled",
+          "template":"SMR_HDD_mixed_heavy.fio",
+          "alias":"Mixed_Heavy_144Jobs",
           "values" : {
               "TIME" : "570",
               "RAMPTIME": "30",

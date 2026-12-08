@@ -1,5 +1,7 @@
 # Copyright (c) Meta Platforms, Inc. and affiliates.
-# ws_hxfs_hdd.fio for host-managed SMR drives (zonemode=zbd): writes go to zone write
+# Heavy mixed workload (62% read, mostly random, mostly 1M blocks; 144 concurrent
+# jobs, unthrottled), from ws_hxfs_hdd.fio.
+# For host-managed SMR drives (zonemode=zbd): writes go to zone write
 # pointers and reads cover only written data. No device-wide max_open_zones:
 # zones left open by the previous job would make fio refuse to start. Needs
 # fio --alloc-size for every zone of every drive: fiosynth -e " --alloc-size=N"
