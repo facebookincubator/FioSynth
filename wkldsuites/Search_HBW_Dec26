@@ -1,0 +1,77 @@
+{
+"pre":[
+        {
+         "template":"prep_flash_io_uring_1H25.fio",
+         "alias":"prep_flash",
+         "values" : {
+             "TIME" : "N/A",
+             "BLKSIZE" : "512K",
+             "DEPTH" : 256,
+             "RRATE" : 0,
+             "SIZE" : "N/A",
+             "W1THINK" : 0,
+             "W2THINK" : 0,
+             "W3THINK" : 0,
+             "W4THINK" : 0
+         }
+        },
+        {
+         "template":"search_highbw_dec26.fio",
+         "alias":"Search_HBW_Dec26_precondition",
+         "values" : {
+             "TIME" : "3600",
+             "BLKSIZE" : "8192/57:4096/43",
+             "DEPTH" : 99,
+             "RRATE" : 4439,
+             "SIZE" : "100%",
+             "W1THINK" : 1000,
+             "W2THINK" : 1000
+         }
+        }
+       ],
+ "def":[
+         {
+          "template":"search_highbw_dec26.fio",
+          "alias":"Search_HBW_Dec26",
+          "values" : {
+              "TIME" : "1200",
+              "BLKSIZE" : "8192/57:4096/43",
+              "DEPTH" : 396,
+              "RRATE" : 8439,
+              "SIZE" : "100%",
+              "W1THINK" : 25000,
+              "W2THINK" : 29000
+          },
+          "targets" : {
+            "throughput" : {
+              "read" : {
+                  "MIN" : 7000
+              },
+              "write" : {
+                  "MIN" : 170
+              },
+              "trim" : {
+                  "MIN" : 0
+              }
+            },
+            "latency" : {
+              "read" : {
+                  "P99" : 3500,
+                  "P99.99" : 5000,
+                  "P99.9999" : 7000,
+                  "MAX" : 9000
+              },
+              "write" : {
+                  "P99.99" : 1500,
+                  "P99.9999" : 4500,
+                  "MAX" : 5000
+              }
+            }
+          }
+         }
+        ],
+"run_cycles": 1,
+"precondition_cycles": 1,
+"devices_in_global": "Y",
+"scale_by_capacity": "N"
+}
